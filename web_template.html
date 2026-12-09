@@ -415,7 +415,7 @@ $("affiliate").hidden = !DATA.affiliate;
 const age = Math.max(0, Math.round((Date.now() - new Date(DATA.updated)) / 60000));
 $("updated").textContent += age < 60 ? " (" + age + " phút trước)" : " (" + Math.floor(age / 60) + " giờ trước)";
 if (sessionStorage.getItem("before") === DATA.updated) {
-  $("latest").textContent = "Đây đã là bản mới nhất. Mã được cập nhật khoảng mỗi giờ.";
+  $("latest").textContent = "Đây đã là bản mới nhất. Muốn lấy mã mới, thử lại sau 10 phút.";
   $("latest").hidden = false;
 }
 sessionStorage.removeItem("before");
