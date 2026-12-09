@@ -51,7 +51,11 @@ Bắt buộc có `het`. Bot cập nhật web ngay sau khi thêm.
 ## Web chạy trên GitHub
 
 Nhánh `app` chứa mã nguồn. GitHub Actions (`.github/workflows/web.yml`) chạy `cloud.py`
-mỗi 30 phút và đăng lên GitHub Pages, không cần máy bật.
+và đăng lên GitHub Pages, không cần máy bật.
+
+- Lượt **full** (toàn bộ khuyến mãi, nhiều phút): mỗi 2 giờ, do Cron Trigger của Cloudflare
+  gọi (`0 */2 * * *`), lịch GitHub làm dự phòng.
+- Lượt **quick** (1.000 bản ghi, gộp vào kho full): nút "Cập nhật" trên web.
 
 - Secret `ACCESSTRADE_KEY`: key AccessTrade.
 - Variable `AFFILIATE_LINKS=1`: bật link hoa hồng trên web (sau khi được duyệt).

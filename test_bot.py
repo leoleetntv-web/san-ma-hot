@@ -290,6 +290,13 @@ class Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             self.assertEqual(cloud.build(records, Path(folder) / "site" / "index.html"), 1)
 
+    def test_cloud_merge(self):
+        old = [{"id": 1, "v": "cũ"}, {"id": 2, "end_time": "2026-12-01"}, {"id": 3}]
+        new = [{"id": 1, "v": "mới"}]
+        merged = cloud.merge(old, new, complete=False, today="2026-12-09")
+        self.assertEqual({r["id"]: r.get("v") for r in merged}, {1: "mới", 3: None})
+        self.assertEqual(cloud.merge(old, new, complete=True, today="2026-12-09"), new)
+
     def test_format(self):
         text = fmt_deal(sources.parse_manual(MANUAL, NOW))
         self.assertIn("SHOPEE – Giảm 50% tối đa 100k", text)

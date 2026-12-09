@@ -2,8 +2,13 @@ name: Cap nhat web
 
 on:
   workflow_dispatch:
+    inputs:
+      full:
+        description: Lay toan bo khuyen mai (cham)
+        type: boolean
+        default: false
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "17 */2 * * *"
   push:
     branches: [app]
 
@@ -17,7 +22,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       HAS_KEY: ${{ secrets.ACCESSTRADE_KEY != '' }}
     steps:
@@ -27,13 +32,26 @@ jobs:
           python-version: "3.12"
       - name: Kiem thu
         run: python -m unittest
+      - name: Lay kho ma lan truoc
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: records-${{ github.run_id }}
+          restore-keys: records-
       - name: Tai ma va tao trang
         if: env.HAS_KEY == 'true'
         env:
           ACCESSTRADE_KEY: ${{ secrets.ACCESSTRADE_KEY }}
           AFFILIATE_LINKS: ${{ vars.AFFILIATE_LINKS }}
           UPDATE_URL: ${{ vars.UPDATE_URL }}
+          FETCH_MODE: ${{ (github.event_name == 'schedule' || inputs.full) && 'full' || 'quick' }}
         run: python cloud.py
+      - name: Luu kho ma
+        if: env.HAS_KEY == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: records-${{ github.run_id }}
       - name: Dong goi trang
         if: env.HAS_KEY == 'true' && github.ref_name == github.event.repository.default_branch
         uses: actions/upload-pages-artifact@v3

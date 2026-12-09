@@ -432,8 +432,9 @@ async function requestUpdate() {
   const first = await ask("POST");
   if (first.state === "recent") return reloadPage();
   if (first.state !== "started" && first.state !== "running") throw new Error(first.state);
-  say("Đang lấy mã mới, khoảng 1–2 phút. Bạn cứ để trang mở.");
-  for (let i = 0; i < 60; i++) {
+  say(first.state === "started" ? "Đang lấy mã mới, khoảng 1–2 phút. Bạn cứ để trang mở."
+    : "Hệ thống đang cập nhật toàn bộ mã, có thể mất đến 10 phút.");
+  for (let i = 0; i < 120; i++) {
     await wait(8000);
     const now = await ask("GET");
     if (now.state === "idle") {

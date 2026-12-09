@@ -19,8 +19,8 @@ def fetch_accesstrade(key, pages=10, filters=None, pause=4):
     bị chặn giữa chừng thì giữ phần đã có.
     """
     filters = {"status": 1} if filters is None else filters
-    records = []
-    for page in range(1, pages + 1):
+    records, page, retries = [], 1, 0
+    while page <= pages:
         query = urllib.parse.urlencode({**filters, "limit": 100, "page": page})
         request = urllib.request.Request(
             f"{API}?{query}",
@@ -30,6 +30,10 @@ def fetch_accesstrade(key, pages=10, filters=None, pause=4):
             with urllib.request.urlopen(request, timeout=30) as response:
                 batch = json.load(response).get("data") or []
         except urllib.error.HTTPError as error:
+            if error.code == 429 and retries < 3:
+                retries += 1
+                time.sleep(30)
+                continue
             if error.code == 429 and records:
                 break
             raise
@@ -38,6 +42,7 @@ def fetch_accesstrade(key, pages=10, filters=None, pause=4):
             break
         if page < pages:
             time.sleep(pause)
+        page, retries = page + 1, 0
     return records
 
 
