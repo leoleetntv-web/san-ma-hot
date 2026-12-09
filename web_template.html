@@ -411,7 +411,7 @@ function renderCategories() {
 
 $("updated").textContent = "Cập nhật lúc " + new Date(DATA.updated).toLocaleString("vi-VN", { timeZone:ZONE });
 $("affiliate").hidden = !DATA.affiliate;
-// Nút này tải lại bản mới nhất đã đăng. Trang tĩnh nên không tự gọi được nguồn mã.
+// Trang tĩnh không giữ key: nút gọi Worker nếu có, không thì chỉ tải lại bản mới nhất.
 const age = Math.max(0, Math.round((Date.now() - new Date(DATA.updated)) / 60000));
 $("updated").textContent += age < 60 ? " (" + age + " phút trước)" : " (" + Math.floor(age / 60) + " giờ trước)";
 if (sessionStorage.getItem("before") === DATA.updated) {
@@ -419,11 +419,42 @@ if (sessionStorage.getItem("before") === DATA.updated) {
   $("latest").hidden = false;
 }
 sessionStorage.removeItem("before");
-$("reload").onclick = () => {
-  $("reload").disabled = true;
-  $("reload").textContent = "Đang tải…";
+function reloadPage() {
   sessionStorage.setItem("before", DATA.updated);
   location.replace(location.pathname + "?v=" + Date.now());   // né bản trình duyệt còn lưu
+}
+function say(text) { $("latest").textContent = text; $("latest").hidden = false; }
+const wait = ms => new Promise(done => setTimeout(done, ms));
+
+// Có Worker: ra lệnh lấy mã mới, chờ GitHub chạy xong rồi tải lại trang.
+async function requestUpdate() {
+  const ask = async method => (await fetch(DATA.updateUrl, { method, cache:"no-store" })).json();
+  const first = await ask("POST");
+  if (first.state === "recent") return reloadPage();
+  if (first.state !== "started" && first.state !== "running") throw new Error(first.state);
+  say("Đang lấy mã mới, khoảng 3–5 phút. Bạn cứ để trang mở.");
+  for (let i = 0; i < 30; i++) {
+    await wait(20000);
+    const now = await ask("GET");
+    if (now.state === "idle") {
+      if (!now.ok) throw new Error("failed");
+      await wait(30000);   // chờ GitHub Pages đổi sang bản mới
+      return reloadPage();
+    }
+  }
+  throw new Error("timeout");
+}
+
+$("reload").onclick = async () => {
+  $("reload").disabled = true;
+  $("reload").textContent = "Đang tải…";
+  if (!DATA.updateUrl) return reloadPage();
+  try { await requestUpdate(); }
+  catch {
+    say("Chưa lấy được mã mới. Thử lại sau ít phút.");
+    $("reload").disabled = false;
+    $("reload").textContent = "⟳ Cập nhật";
+  }
 };
 for (const id of ["zero", "big"]) $(id).onclick = e => {
   e.target.setAttribute("aria-pressed", e.target.getAttribute("aria-pressed") !== "true");

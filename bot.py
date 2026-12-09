@@ -36,7 +36,7 @@ san nhận: shopeefood, grabfood, befood
 Ưu đãi dạng chữ: thay giam bằng uudai=Mua 1 tặng 1
 Ảnh quán: gửi ảnh, ghi nguyên lệnh /them vào phần chú thích ảnh
 /ds : xem 10 mã còn hạn điểm cao nhất (theo bộ lọc nếu đang bật)
-/capnhat : tải mã mới và cập nhật web ngay
+/capnhat : tải mã mới ngay (web do GitHub tự cập nhật)
 /xoa ABC123 : gỡ mã khỏi web (ghi mã hoặc tên quán)
 
 Lọc mã tự động:
@@ -414,7 +414,7 @@ def main():
                         if publish():
                             print("Đã cập nhật trang web trên GitHub.")
                         if added is not None:
-                            bot.finish_report(f"Xong: {added} mã mới. Web hiện bản mới sau 1–2 phút.")
+                            bot.finish_report(f"Xong: {added} mã mới trên máy. Web do GitHub tự cập nhật (hoặc bấm nút Cập nhật trên web).")
                     except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
                         print("Lỗi đẩy trang web:", error)
                         bot.finish_report("Tải mã xong nhưng chưa đẩy được lên web.")

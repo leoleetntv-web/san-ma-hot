@@ -21,10 +21,9 @@ Thêm mã trong chat riêng với bot:
 
 ## Trang web
 
-Bot tự tạo `web/index.html` mỗi 15 phút (hoặc chạy `python web.py`). Trang liệt kê mọi
+Bot trên máy tạo bản xem thử `web/index.html` mỗi 15 phút (hoặc chạy `python web.py`). Trang liệt kê mọi
 mã còn hạn, trừ mã đã bấm ❌. Muốn người khác xem phải đưa lên
-dịch vụ lưu trữ. Đang dùng GitHub Pages: `web/` là kho Git riêng và bot tự đẩy lên
-mỗi giờ (xem `publish.py`). Muốn ngừng công khai: tắt Pages hoặc xoá kho trên GitHub.
+dịch vụ lưu trữ. Bản công khai do GitHub tạo (mục dưới). Muốn ngừng công khai: tắt Pages hoặc xoá kho trên GitHub.
 
 Trang chia theo ngành hàng (đoán từ tên shop, sửa trong `categories.py`) và các khu:
 hot nhất, giảm nhiều nhất, sắp hết hạn, sắp diễn ra. Khung giờ chương trình ghi tay
@@ -49,11 +48,17 @@ Bắt buộc có `het`. Bot cập nhật web ngay sau khi thêm.
 - Ảnh quán: gửi ảnh và ghi lệnh `/them` vào chú thích. Ảnh được đăng công khai trên web
   (`web/anh/`), nên chỉ dùng ảnh bạn có quyền đăng.
 
-## Cập nhật ngay
+## Web chạy trên GitHub
 
-- Gửi `/capnhat` cho bot: tải mã mới và đẩy lên web luôn (máy phải đang chạy bot).
-- Nút "Cập nhật" trên web chỉ tải lại bản mới nhất đã đăng: trang tĩnh không gọi được
-  AccessTrade, và không được đặt key lên trang công khai.
+Nhánh `app` chứa mã nguồn. GitHub Actions (`.github/workflows/web.yml`) chạy `cloud.py`
+mỗi 30 phút và đăng lên GitHub Pages, không cần máy bật.
+
+- Secret `ACCESSTRADE_KEY`: key AccessTrade.
+- Variable `AFFILIATE_LINKS=1`: bật link hoa hồng trên web (sau khi được duyệt).
+- Variable `UPDATE_URL`: địa chỉ Cloudflare Worker (`worker.js`) cho nút "Cập nhật".
+- Sửa giao diện, `events.txt`, ... xong phải commit và push thì web mới đổi.
+
+Mã nhập tay và mã bấm ❌ chỉ có tác dụng trên bot ở máy, không lên web.
 
 ## Link hoa hồng
 

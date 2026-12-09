@@ -22,8 +22,8 @@ def _git(folder, *args, check=True):
 
 
 def publish(folder=FOLDER):
-    """Trả về False nếu chưa cài đặt kho hoặc trang không đổi."""
-    if not (Path(folder) / ".git").is_dir():
+    """Trả về False nếu không bật đẩy từ máy, chưa cài đặt kho hoặc trang không đổi."""
+    if os.environ.get("PUBLISH_FROM_PC") != "1" or not (Path(folder) / ".git").is_dir():
         return False
     _git(folder, "add", "index.html")
     if (Path(folder) / "anh").is_dir():

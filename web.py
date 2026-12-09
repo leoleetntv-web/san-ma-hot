@@ -83,6 +83,7 @@ def build(store, out=HERE / "web" / "index.html", affiliate=False, now=None,
         "updated": now.isoformat(),
         "affiliate": affiliate,
         "showFood": SHOW_FOOD,
+        "updateUrl": os.environ.get("UPDATE_URL", ""),   # Worker cho nút Cập nhật
         "categories": CATEGORIES,
         "events": load_events(events, now),
         "deals": [entry(d, now, affiliate) for d in deals
