@@ -12,15 +12,16 @@ from core import FOOD_PLATFORMS, PLATFORMS, VN, Deal, parse_money, parse_offer_t
 API = "https://api.accesstrade.vn/v1/offers_informations"
 
 
-def fetch_accesstrade(key, pages=5, filters=None, pause=3):
+def fetch_accesstrade(key, pages=10, filters=None, pause=4):
     """Bộ lọc coupon=1 của API trả về rỗng (thử ngày 08/12/2026) nên chỉ lọc status=1.
 
-    Gọi dồn dập sẽ bị 429: nghỉ giữa các trang, bị chặn giữa chừng thì giữ phần đã có.
+    Mỗi trang 100 bản ghi (mức tối đa). Gọi dồn dập sẽ bị 429: nghỉ giữa các trang,
+    bị chặn giữa chừng thì giữ phần đã có.
     """
     filters = {"status": 1} if filters is None else filters
     records = []
     for page in range(1, pages + 1):
-        query = urllib.parse.urlencode({**filters, "limit": 50, "page": page})
+        query = urllib.parse.urlencode({**filters, "limit": 100, "page": page})
         request = urllib.request.Request(
             f"{API}?{query}",
             headers={"Authorization": f"Token {key}", "Content-Type": "application/json"},
@@ -33,7 +34,7 @@ def fetch_accesstrade(key, pages=5, filters=None, pause=3):
                 break
             raise
         records += batch
-        if len(batch) < 50:
+        if len(batch) < 100:
             break
         if page < pages:
             time.sleep(pause)

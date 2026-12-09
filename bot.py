@@ -386,7 +386,7 @@ def main():
             if key and bot.owner and job is None and time.monotonic() >= next_fetch:
                 next_fetch = time.monotonic() + 60 * 60
                 added = None
-                job = worker.submit(sources.fetch_accesstrade, key, pages=20, pause=6)
+                job = worker.submit(sources.fetch_accesstrade, key)
                 print("Đang tải mã từ AccessTrade...")
             if job and job.done():
                 finished, job = job, None

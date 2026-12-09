@@ -27,7 +27,7 @@ def main():
     key = os.environ.get("ACCESSTRADE_KEY", "")
     if not key:
         sys.exit("Chưa có secret ACCESSTRADE_KEY.")
-    records = sources.fetch_accesstrade(key, pages=20, pause=6)
+    records = sources.fetch_accesstrade(key)
     site = HERE / "site"
     count = build(records, site / "index.html", os.environ.get("AFFILIATE_LINKS") == "1")
     print(f"Tải {len(records)} bản ghi, trang có {count} mã.")

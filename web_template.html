@@ -432,13 +432,18 @@ async function requestUpdate() {
   const first = await ask("POST");
   if (first.state === "recent") return reloadPage();
   if (first.state !== "started" && first.state !== "running") throw new Error(first.state);
-  say("Đang lấy mã mới, khoảng 3–5 phút. Bạn cứ để trang mở.");
-  for (let i = 0; i < 30; i++) {
-    await wait(20000);
+  say("Đang lấy mã mới, khoảng 1–2 phút. Bạn cứ để trang mở.");
+  for (let i = 0; i < 60; i++) {
+    await wait(8000);
     const now = await ask("GET");
     if (now.state === "idle") {
       if (!now.ok) throw new Error("failed");
-      await wait(30000);   // chờ GitHub Pages đổi sang bản mới
+      // Chờ GitHub Pages đổi sang bản mới (tối đa khoảng 1 phút).
+      for (let j = 0; j < 12; j++) {
+        const page = await (await fetch(location.pathname + "?v=" + Date.now(), { cache:"no-store" })).text();
+        if (!page.includes(DATA.updated)) break;
+        await wait(5000);
+      }
       return reloadPage();
     }
   }
