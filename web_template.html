@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Săn Mã Hot – mã giảm giá còn hạn</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 12h52v13a7 7 0 000 14v13H6V39a7 7 0 000-14z' fill='%23ffd34d' stroke='%232b2140' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='23' cy='29' r='4' fill='%232b2140'/%3E%3Ccircle cx='41' cy='29' r='4' fill='%232b2140'/%3E%3Cpath d='M24 39q8 8 16 0' fill='none' stroke='%232b2140' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme:light; --bg:#f7f7f9; --card:#fff; --ink:#22212a; --soft:#65646f; --line:#e6e5ea; --accent:#5b3fd1; --accent-soft:#f1f0f5; --shadow:0 1px 4px rgba(30,28,50,.06); }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  html { scroll-behavior:smooth; scroll-padding-top:12px; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, "Segoe UI", sans-serif; }
+  .wrap { padding-left:clamp(16px, 2.5vw, 48px); padding-right:clamp(16px, 2.5vw, 48px); }
+
+  header { background:#fff; border-bottom:1px solid var(--line); }
+  .hero { display:flex; align-items:center; gap:20px; padding-top:24px; padding-bottom:20px; }
+  .mascot { flex:none; width:132px; height:132px; }
+  .float { animation:float 3.2s ease-in-out infinite; }
+  @keyframes float { 50% { transform:translateY(-6px); } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .float { animation:none; } }
+  h1 { margin:0; font-size:2.25rem; line-height:1.15; letter-spacing:-.02em; }
+  .bubble { display:inline-block; margin:10px 0 0; background:#fff; border-radius:16px 16px 16px 4px; padding:8px 14px; font-weight:600; border:1px solid var(--line); }
+  .updated { margin:8px 0 0; font-size:.875rem; }
+  .reload { margin-left:auto; align-self:flex-start; background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; border-radius:999px; padding:10px 20px; }
+  .reload:disabled { opacity:.6; cursor:progress; }
+  .jump { display:flex; flex-wrap:wrap; gap:8px; padding-bottom:20px; margin:0; }
+  .jump a { background:#fff; color:var(--ink); border-radius:999px; padding:6px 14px; font-weight:600; text-decoration:none; border:1px solid var(--line); }
+  .jump a { color:var(--tone); border-color:var(--tone); }
+  .jump a:hover { background:var(--tone); color:#fff; }
+
+  nav { background:var(--bg); border-bottom:1px solid var(--line); }
+  .cats { display:flex; flex-wrap:wrap; gap:8px; padding-top:10px; padding-bottom:10px; }
+  input, select, button { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px 14px; }
+  button, select { cursor:pointer; }
+  button { white-space:nowrap; }
+  button:hover { border-color:var(--accent); }
+  button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .chip { border-radius:999px; font-size:.9375rem; padding:6px 14px; }
+  .chip small { opacity:.75; margin-left:4px; }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+
+  section { margin-top:36px; }
+  .heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+  h2 { margin:0; font-size:1.5rem; display:flex; align-items:center; gap:10px; color:var(--tone, var(--ink)); }
+  .ico { flex:none; display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:var(--tone); color:#fff; }
+  .ico svg { width:20px; height:20px; }
+  #food, .jump a[href="#food"] { --tone:#c2255c; }
+  #hot, .jump a[href="#hot"] { --tone:#d9480f; }
+  #save, .jump a[href="#save"] { --tone:#137a3d; }
+  #upcoming, .jump a[href="#upcoming"] { --tone:#1665c1; }
+  #all, .jump a[href="#all"] { --tone:#5b3fd1; }
+  .heading button { font-size:.875rem; color:var(--accent); font-weight:600; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill, minmax(min(310px, 100%), 1fr)); }
+  .sub { color:var(--soft); }
+  article { position:relative; background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); display:flex; flex-direction:column; min-width:0; }
+  .badge { position:absolute; top:-10px; right:12px; display:inline-flex; align-items:center; gap:4px; background:#c62828; color:#fff; border-radius:999px; padding:2px 10px 2px 7px; font-size:.75rem; font-weight:700; }
+  .badge svg { width:14px; height:14px; }
+  .badge.fire { right:auto; left:12px; background:#e8590c; }
+  .grid { padding-top:10px; }
+  .top { padding:16px; flex:1; }
+  .brand { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .brand .logo { width:44px; height:44px; border-radius:12px; font-size:1.0625rem; }
+  .brand .shop { margin:0; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .logo { flex:none; width:56px; height:56px; border-radius:14px; border:1px solid var(--line); background:var(--accent-soft); overflow:hidden; position:relative; display:grid; place-items:center; font-weight:700; font-size:1.25rem; color:var(--accent); }
+  .logo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#fff; opacity:0; }
+  .logo img.ready { opacity:1; }
+  .info { min-width:0; }
+  article .value.text { white-space:normal; }
+  .value { margin:0 0 6px; white-space:nowrap; font-size:1.3125rem; line-height:1.3; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .shop { margin:4px 0 6px; font-weight:600; overflow-wrap:anywhere; }
+  .min { display:inline-block; margin:0 0 8px; border:2px solid var(--accent); border-radius:8px; padding:1px 10px; color:var(--accent); background:#fff; font-weight:800; font-size:1.0625rem; }
+  .min.zero { background:var(--accent); color:#fff; }
+  .detail { border-top:1px solid var(--line); padding:8px 16px 10px; font-size:.8125rem; color:var(--soft); }
+  .detail p { margin:2px 0; overflow-wrap:anywhere; }
+  .detail a { color:var(--accent); }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:0; }
+  .tag { background:var(--accent-soft); border-radius:999px; padding:2px 10px; font-size:.8125rem; }
+  .bottom { border-top:2px dashed var(--line); padding:12px 16px; display:flex; gap:8px; }
+  .copy { flex:1; min-width:0; white-space:normal; text-align:left; display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--bg); border:1px dashed #b9b7c4; }
+  .copy b { min-width:0; overflow-wrap:anywhere; font:700 1rem ui-monospace, Consolas, monospace; }
+  .copy b.long { font-size:.75rem; line-height:1.3; }
+  .copy span { flex:none; white-space:nowrap; }
+  .copy svg { display:block; width:20px; height:20px; color:#1a9c4b; }
+  .copy span { font-size:.8125rem; color:var(--soft); }
+  .go { flex:none; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; background:var(--accent); color:#fff; border-radius:10px; padding:8px 16px; font-weight:600; text-decoration:none; }
+  .go:hover { background:#4830ab; }
+
+  @media (max-width:640px) {
+    html { scroll-padding-top:128px; }
+    nav .controls input { flex-basis:100%; }
+    nav .controls button { flex:1; }
+    article .bottom { padding:10px; gap:6px; }
+    article .copy { padding:8px 8px; gap:4px; }
+    article .copy b { font-size:.875rem; }
+    article .copy b.long { font-size:.6875rem; }
+    article .copy span { font-size:.6875rem; }
+    article .go { padding:8px 10px; font-size:.875rem; }
+    nav { position:sticky; top:0; z-index:2; }
+    .mascot { width:92px; height:92px; }
+    .hero { gap:12px; flex-wrap:wrap; }
+    .reload { width:100%; }
+    .hero > div { flex:1 1 0; min-width:0; }
+    h1 { font-size:1.75rem; }
+    .bubble { font-size:.875rem; }
+    .jump, .cats { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+    .jump a { white-space:nowrap; }
+    .row { grid-auto-flow:column; grid-template-columns:none; grid-auto-columns:86%; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; }
+    .row > * { scroll-snap-align:start; }
+  }
+
+  .day { display:inline-block; margin:8px 0 10px; background:var(--accent-soft); border-radius:999px; padding:4px 14px; font-size:.9375rem; }
+  .events { display:grid; gap:10px; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); margin-bottom:12px; }
+  .event { background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:12px; display:flex; gap:12px; align-items:center; min-width:0; }
+  .event .info { flex:1; }
+  .event p { margin:0; }
+  .event .value { font-size:1.125rem; }
+  .meta { color:var(--soft); font-size:.8125rem; overflow-wrap:anywhere; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; padding-top:12px; }
+  .controls input { flex:1 1 220px; min-width:0; max-width:520px; }
+  .center { display:block; margin:20px auto; padding:10px 28px; font-weight:600; color:var(--accent); }
+  footer { padding-top:32px; padding-bottom:48px; color:var(--soft); font-size:.875rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <!-- Linh vật "Bé Vé": tấm vé giảm giá cầm kính lúp đi săn mã -->
+    <svg class="mascot" viewBox="0 0 160 160" role="img" aria-label="Bé Vé, linh vật của Săn Mã Hot">
+      <ellipse cx="76" cy="150" rx="46" ry="6" fill="#2b2140" opacity=".12"/>
+      <g class="float" stroke="#2b2140" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M54 118v18h-9M96 118v18h9" fill="none"/>
+        <path d="M24 78q-16-2-16-20" fill="none"/>
+        <path d="M30 34h90a8 8 0 018 8v22a13 13 0 000 26v22a8 8 0 01-8 8H30a8 8 0 01-8-8V90a13 13 0 000-26V42a8 8 0 018-8z" fill="#ffd34d"/>
+        <path d="M34 48h82" fill="none" stroke="#e09b00" stroke-dasharray="2 9"/>
+        <g stroke="none">
+          <ellipse cx="58" cy="72" rx="8" ry="10" fill="#2b2140"/><ellipse cx="92" cy="72" rx="8" ry="10" fill="#2b2140"/>
+          <circle cx="61" cy="68" r="3" fill="#fff"/><circle cx="95" cy="68" r="3" fill="#fff"/>
+          <ellipse cx="44" cy="88" rx="8" ry="5" fill="#ff8fab"/><ellipse cx="106" cy="88" rx="8" ry="5" fill="#ff8fab"/>
+        </g>
+        <path d="M63 90q12 18 24 0z" fill="#d6245a"/>
+        <path d="M126 92q10 2 14-10" fill="none"/>
+        <path d="M140 82l-3-14" stroke-width="7"/>
+        <circle cx="132" cy="48" r="20" fill="#dff4ff" stroke="#6a43e0" stroke-width="6"/>
+        <text x="132" y="56" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#d6245a" stroke="none">%</text>
+        <path d="M76 34q-2-14 12-18" fill="none"/>
+        <circle cx="91" cy="15" r="6" fill="#d6245a"/>
+      </g>
+    </svg>
+    <div>
+      <h1>Săn Mã Hot</h1>
+      <p class="bubble" id="bubble"></p>
+      <p class="updated" id="updated"></p>
+      <p class="updated" id="latest" role="status" hidden></p>
+    </div>
+    <button class="reload" id="reload">⟳ Cập nhật</button>
+  </div>
+  <p class="wrap jump">
+    <a href="#food">Giao đồ ăn</a><a href="#hot">Hot nhất</a><a href="#save">Giảm nhiều nhất</a><a href="#upcoming">Sắp diễn ra</a><a href="#all">Tất cả mã</a>
+  </p>
+</header>
+<nav aria-label="Tìm và lọc mã">
+  <div class="wrap controls">
+    <input id="search" type="search" placeholder="Tìm theo tên shop hoặc mã" aria-label="Tìm theo tên shop hoặc mã">
+    <button id="zero" aria-pressed="false">Đơn từ 0đ</button>
+    <button id="big" aria-pressed="false">Giảm từ 100k</button>
+  </div>
+  <div class="wrap cats" id="cats"></div>
+</nav>
+<main class="wrap">
+  <section id="food"><div class="heading"><h2><span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14a7 7 0 01-14 0z"/><path d="M7 3v3M10 2v4M13 3v3"/></svg></span>Giao đồ ăn</h2></div><div class="grid row"></div></section>
+  <section id="hot"><div class="heading"><h2><span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2c.5 3-1.5 4.5-3 6S4.500 11 4.500 13a5.500 5 0 0011 0c0-2.500-1.500-4-2.500-5-.2 1.200-.8 2-1.500 2.300C12 7 11.500 4 10 2z"/></svg></span>Hot nhất</h2><button data-sort="hot">Xem tất cả</button></div><div class="grid row"></div></section>
+  <section id="save"><div class="heading"><h2><span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15L15 5"/><circle cx="6" cy="6" r="2"/><circle cx="14" cy="14" r="2"/></svg></span>Giảm nhiều nhất</h2><button data-sort="save">Xem tất cả</button></div><div class="grid row"></div></section>
+  <section id="upcoming">
+    <div class="heading"><h2><span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2v4M13 2v4"/></svg></span>Sắp diễn ra</h2></div>
+    <div id="soon"></div>
+    <button class="center" id="soonMore" hidden>Xem thêm lịch</button>
+  </section>
+  <section id="all">
+    <div class="heading"><h2><span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h14v3a2 2 0 000 4v3H3v-3a2 2 0 000-4z"/><path d="M12 6v1M12 10v0M12 13v1"/></svg></span>Tất cả mã</h2>
+      <select id="sort" aria-label="Sắp xếp">
+        <option value="hot">Hot nhất</option>
+        <option value="save">Giảm nhiều nhất</option>
+        <option value="end">Sắp hết hạn</option>
+      </select>
+    </div>
+    <p class="sub" id="count" aria-live="polite"></p>
+    <div class="grid" id="list"></div>
+    <button class="center" id="more" hidden>Xem thêm</button>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Chỉ hiện mã giảm từ 20k với đơn từ 0đ, hoặc giảm trên 50k và bằng hơn 15% đơn tối thiểu.</p>
+  <p>Mã có thể hết lượt trước ngày hết hạn. Hãy kiểm tra mức giảm trên sàn trước khi đặt hàng.
+  Nhóm ngành và mô tả shop bán gì chỉ để tham khảo, có thể chưa đúng.
+  Nguồn dữ liệu không cho biết mã áp dụng cho tất cả hay chỉ một số sản phẩm: hãy bấm xem trên sàn.
+  Trang này không thuộc và không đại diện cho Shopee hay TikTok.</p>
+  <p id="affiliate" hidden>Link trên trang là link tiếp thị liên kết: chúng tôi có thể nhận hoa hồng khi bạn mua hàng.</p>
+</footer>
+<script>
+const DATA = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const ZONE = "Asia/Ho_Chi_Minh";
+let category = "", shown = 24, soonShown = 12;
+let hotKeys = new Set();   // các mã đang nằm trong khu "Hot nhất"
+const keyOf = d => d.shop + "|" + d.code + "|" + d.head;
+
+const money = v => v >= 1000 ? Math.floor(v / 1000).toLocaleString("vi-VN") + "k" : v + "đ";
+const day = iso => new Date(iso).toLocaleDateString("vi-VN", { day:"2-digit", month:"2-digit", timeZone:ZONE }).replace("-", "/");
+const clock = iso => new Date(iso).toLocaleTimeString("vi-VN", { hour:"2-digit", minute:"2-digit", timeZone:ZONE });
+const PLATFORMS = { shopee:"Shopee", tiktok:"TikTok Shop", shopeefood:"ShopeeFood", grabfood:"GrabFood", befood:"beFood" };
+const platform = d => PLATFORMS[d.platform] || d.platform;
+const isFood = d => d.cat === "Giao đồ ăn";
+const el = (tag, cls, text) => {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text) node.textContent = text;
+  return node;
+};
+const web = url => /^https?:\/\//.test(url || "");
+const picture = src => web(src) || /^anh\/[0-9a-f]+\.jpg$/.test(src || "");   // ảnh tự gửi cho bot
+
+function logo(name, src) {
+  const box = el("span", "logo", (name || "?").trim().charAt(0).toUpperCase());
+  if (picture(src)) {
+    const img = el("img");
+    img.alt = ""; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+    img.onload = () => img.classList.add("ready");   // đang tải thì vẫn thấy chữ cái đầu
+    img.onerror = () => img.remove();
+    img.src = src;
+    box.append(img);
+  }
+  return box;
+}
+
+function goLink(url, text) {
+  const link = el("a", "go", text);
+  link.href = url; link.target = "_blank"; link.rel = "noopener sponsored";
+  return link;
+}
+
+const TICK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Đã chép"><path d="M4 10.5l4 4 8-9"/></svg>';
+
+function card(d) {
+  const box = el("article"), top = el("div", "top"), brand = el("div", "brand"), bottom = el("div", "bottom");
+  const tags = el("p", "tags");
+  tags.append(el("span", "tag", platform(d)));
+  const left = daysLeft(d.end);
+  if (left !== null && left > SOON_DAYS) tags.append(el("span", "tag", "Hết " + day(d.end)));
+  const name = el("p", "shop", d.shop);
+  name.title = d.shop;
+  brand.append(logo(d.shop, d.image), name);
+  top.append(brand, el("p", d.promo ? "value text" : "value", d.head));
+  if (d.promo && d.promo !== d.head) top.append(el("p", "shop", d.promo));
+  if (d.min !== null && !(d.promo && !d.min)) top.append(el("p", d.min ? "min" : "min zero", "Đơn từ " + money(d.min)));
+  top.append(tags);
+  if (d.code) {
+    const copy = el("button", "copy"), state = el("span", "", "Sao chép");
+    copy.append(el("b", d.code.length > 12 ? "long" : "", d.code), state);
+    copy.onclick = () => navigator.clipboard.writeText(d.code)
+      .then(() => state.innerHTML = TICK, () => state.textContent = "Chép tay");   // TICK là chuỗi cố định
+    bottom.append(copy);
+  }
+  if (web(d.link)) bottom.append(goLink(d.link, d.code ? "Dùng mã" : "Xem ưu đãi"));
+  box.append(top, detail(d), bottom);
+  if (left !== null && left <= SOON_DAYS) box.append(badge(left, d.end));
+  if (hotKeys.has(keyOf(d))) box.append(hotBadge());
+  return box;
+}
+
+// Mã còn từ SOON_DAYS ngày trở xuống được gắn đồng hồ ở góc.
+const SOON_DAYS = 2;
+const dateVN = value => new Date(value).toLocaleDateString("en-CA", { timeZone:ZONE });
+const daysLeft = end => end ? Math.round((Date.parse(dateVN(end)) - Date.parse(dateVN(Date.now()))) / 864e5) : null;
+const CLOCK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.4 1.5"/></svg>';
+
+function badge(left, end) {
+  const node = el("span", "badge");
+  node.innerHTML = CLOCK;   // chuỗi cố định ở trên, không chứa dữ liệu ngoài
+  node.append(left <= 0 ? "Hết hôm nay" : "Còn " + left + " ngày");
+  node.title = "Hết hạn " + day(end);
+  return node;
+}
+
+const FLAME = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.6 1c.3 2.6-1.1 3.7-2.3 4.9C5 7.2 3.5 8.4 3.5 10.6A4.5 4.5 0 0 0 8 15a4.5 4.5 0 0 0 4.5-4.6c0-1.8-.8-3.2-1.7-4.2-.1 1-.6 1.700-1.300 2C10 5.6 9.9 3 8.6 1zM8 13.600c-1.100 0-1.900-.8-1.900-1.8 0-1.2 1.100-1.700 1.700-2.9.9.8 2.100 1.700 2.100 2.900 0 1-.8 1.800-1.9 1.800z"/></svg>';
+
+function hotBadge() {
+  const node = el("span", "badge fire");
+  node.innerHTML = FLAME;   // chuỗi cố định, không chứa dữ liệu ngoài
+  node.append("HOT");
+  return node;
+}
+
+function detail(d) {
+  const box = el("div", "detail"), scope = el("p");
+  // Chỉ ghi "tất cả / nhất định" khi biết chắc (bạn nhập apdung=...). Nguồn tự động không cho biết.
+  const known = { tatca:"Áp dụng cho tất cả sản phẩm", chon:"Sản phẩm nhất định" }[d.applies];
+  if (web(d.link) && !isFood(d)) {
+    const link = el("a", "", (known || "Xem sản phẩm áp dụng") + " ↗");
+    link.href = d.link; link.target = "_blank"; link.rel = "noopener sponsored";
+    scope.append(link);
+  } else if (known) scope.textContent = known;
+  if (scope.childNodes.length) box.append(scope);
+  if (d.sells) box.append(el("p", "", "Shop bán: " + d.sells));
+  box.hidden = !box.childNodes.length;
+  return box;
+}
+
+const order = {
+  hot: (a, b) => b.points - a.points || b.save - a.save,
+  save: (a, b) => b.save - a.save,
+  end: (a, b) => (a.end || "9").localeCompare(b.end || "9") || b.points - a.points
+};
+const alive = d => !d.end || new Date(d.end) > new Date();
+const started = d => !d.start || new Date(d.start) <= new Date();
+const inCategory = d => !category || (d.cat || "Khác") === category;
+const pressed = id => $(id).getAttribute("aria-pressed") === "true";
+const filtering = () => $("search").value.trim() !== "" || pressed("zero") || pressed("big");
+function matches(d) {
+  const text = $("search").value.trim().toLowerCase();
+  return inCategory(d) &&
+    (!text || (d.shop + " " + d.code).toLowerCase().includes(text)) &&
+    (!pressed("zero") || d.min === 0) &&
+    (!pressed("big") || d.save >= 100000);
+}
+
+// Mỗi shop chỉ một mã trong các khu nổi bật, để không bị một shop chiếm hết.
+function best(list, sort, limit = 6) {
+  const seen = new Set(), out = [];
+  for (const d of [...list].sort(order[sort])) {
+    if (seen.has(d.shop)) continue;
+    seen.add(d.shop); out.push(d);
+    if (out.length === limit) break;
+  }
+  return out;
+}
+
+function renderTop() {
+  const open = DATA.deals.filter(d => alive(d) && started(d) && matches(d));
+  const food = open.filter(isFood).sort(order.hot);
+  $("food").querySelector(".grid").replaceChildren(
+    ...(food.length ? food.map(card) : [el("p", "sub", "Chưa có mã giao đồ ăn nào còn hạn.")]));
+  const usable = open.filter(d => !isFood(d));   // mã đồ ăn có khu riêng
+  hotKeys = new Set(best(usable, "hot").map(keyOf));
+  for (const [id, sort] of [["hot", "hot"], ["save", "save"]]) {
+    const picks = best(usable, sort);
+    $(id).querySelector(".grid").replaceChildren(
+      ...(picks.length ? picks.map(card) : [el("p", "sub", "Bé Vé chưa tìm được mã nào khớp.")]));
+  }
+}
+
+function renderSoon() {
+  const now = new Date();
+  const events = category || filtering() ? [] : (DATA.events || []).filter(e => new Date(e.end) > now).map(e => ({ ...e, isEvent:true }));
+  const vouchers = DATA.deals.filter(d => alive(d) && !started(d) && matches(d));
+  const items = [...events, ...vouchers].sort((a, b) =>
+    day(a.start) === day(b.start)
+      ? (b.isEvent ? 1 : 0) - (a.isEvent ? 1 : 0) || (b.points || 0) - (a.points || 0)
+      : a.start.localeCompare(b.start));
+  const nodes = [];
+  let current = "", group;
+  for (const item of items.slice(0, soonShown)) {
+    if (day(item.start) !== current) {
+      current = day(item.start);
+      const weekday = new Date(item.start).toLocaleDateString("vi-VN", { weekday:"long", timeZone:ZONE });
+      group = el("div", "events");
+      nodes.push(el("h3", "day", weekday + ", " + current), group);
+    }
+    const row = el("div", "event"), info = el("div", "info");
+    if (item.isEvent) {
+      // Giờ chỉ có ở chương trình bạn tự ghi trong events.txt.
+      const hours = clock(item.start) === "00:00" && !item.until ? "" : clock(item.start) + (item.until ? "–" + item.until : "");
+      info.append(el("p", "shop", item.title), el("p", "meta", [item.shop, hours].filter(Boolean).join(" · ")));
+    } else {
+      info.append(el("p", "value", item.head), el("p", "shop", item.shop),
+        el("p", "meta", [item.min === null ? platform(item) : "Đơn từ " + money(item.min), item.code ? "Mã " + item.code : ""].filter(Boolean).join(" · ")));
+    }
+    row.append(logo(item.shop, item.image), info);
+    if (web(item.link)) row.append(goLink(item.link, "Xem"));
+    group.append(row);
+  }
+  $("soon").replaceChildren(...(nodes.length ? nodes : [el("p", "sub", "Chưa có chương trình nào được báo trước.")]));
+  $("soonMore").hidden = items.length <= soonShown;
+}
+
+function renderAll() {
+  const list = DATA.deals.filter(d => alive(d) && matches(d));
+  list.sort(order[$("sort").value]);
+  $("count").textContent = list.length ? list.length + " mã còn hạn" : "Không có mã nào khớp. Thử bỏ bớt bộ lọc.";
+  $("list").replaceChildren(...list.slice(0, shown).map(card));
+  $("more").hidden = list.length <= shown;
+}
+
+function renderCategories() {
+  const live = DATA.deals.filter(alive), counts = {};
+  for (const d of live) counts[d.cat || "Khác"] = (counts[d.cat || "Khác"] || 0) + 1;
+  const names = ["", ...(DATA.categories || Object.keys(counts)).filter(c => counts[c])];
+  $("cats").replaceChildren(...names.map(name => {
+    const chip = el("button", "chip", name || "Tất cả");
+    chip.append(el("small", "", String(name ? counts[name] : live.length)));
+    chip.setAttribute("aria-pressed", name === category);
+    chip.onclick = () => {
+      category = name; shown = 24; soonShown = 12;
+      for (const other of $("cats").children) other.setAttribute("aria-pressed", other === chip);
+      renderTop(); renderSoon(); renderAll();
+    };
+    return chip;
+  }));
+  $("bubble").textContent = "Bé Vé đã chọn được " + live.length.toLocaleString("vi-VN") + " mã đáng dùng!";
+}
+
+$("updated").textContent = "Cập nhật lúc " + new Date(DATA.updated).toLocaleString("vi-VN", { timeZone:ZONE });
+$("affiliate").hidden = !DATA.affiliate;
+// Nút này tải lại bản mới nhất đã đăng. Trang tĩnh nên không tự gọi được nguồn mã.
+const age = Math.max(0, Math.round((Date.now() - new Date(DATA.updated)) / 60000));
+$("updated").textContent += age < 60 ? " (" + age + " phút trước)" : " (" + Math.floor(age / 60) + " giờ trước)";
+if (sessionStorage.getItem("before") === DATA.updated) {
+  $("latest").textContent = "Đây đã là bản mới nhất. Mã được cập nhật khoảng mỗi giờ.";
+  $("latest").hidden = false;
+}
+sessionStorage.removeItem("before");
+$("reload").onclick = () => {
+  $("reload").disabled = true;
+  $("reload").textContent = "Đang tải…";
+  sessionStorage.setItem("before", DATA.updated);
+  location.replace(location.pathname + "?v=" + Date.now());   // né bản trình duyệt còn lưu
+};
+for (const id of ["zero", "big"]) $(id).onclick = e => {
+  e.target.setAttribute("aria-pressed", e.target.getAttribute("aria-pressed") !== "true");
+  refresh();
+};
+function refresh() { shown = 24; soonShown = 12; renderTop(); renderSoon(); renderAll(); }
+$("search").oninput = refresh;
+$("sort").onchange = () => { shown = 24; renderAll(); };
+$("more").onclick = () => { shown += 24; renderAll(); };
+$("soonMore").onclick = () => { soonShown += 24; renderSoon(); };
+for (const button of document.querySelectorAll("[data-sort]")) button.onclick = () => {
+  $("sort").value = button.dataset.sort; shown = 24; renderAll(); $("all").scrollIntoView();
+};
+if (!DATA.showFood) {
+  DATA.deals = DATA.deals.filter(d => !isFood(d));
+  $("food").hidden = true;
+  document.querySelector('.jump a[href="#food"]').hidden = true;
+}
+renderCategories(); renderTop(); renderSoon(); renderAll();
+</script>
+</body>
+</html>

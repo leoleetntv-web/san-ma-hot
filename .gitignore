@@ -1,0 +1,5 @@
+.env
+deals.db
+web/
+__pycache__/
+site/

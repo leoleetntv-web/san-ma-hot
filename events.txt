@@ -1,0 +1,6 @@
+# Chương trình sắp diễn ra, hiện ở mục "Sắp diễn ra" trên web.
+# Mỗi dòng:  ngày giờ bắt đầu | giờ kết thúc (bỏ trống được) | shop hoặc sàn | tên chương trình | link (bỏ trống được)
+# Dòng bắt đầu bằng # bị bỏ qua. Chỉ ghi khung giờ bạn đã thấy sàn hoặc shop công bố.
+#
+# Ví dụ (xoá dấu # ở đầu để dùng):
+# 12/12 00:00 | 02:00 | Shopee | Khung giờ vàng 12.12 | https://shopee.vn

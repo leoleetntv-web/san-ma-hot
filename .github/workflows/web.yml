@@ -1,0 +1,60 @@
+name: Cap nhat web
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,37 * * * *"
+  push:
+    branches: [app]
+
+concurrency:
+  group: web
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HAS_KEY: ${{ secrets.ACCESSTRADE_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kiem thu
+        run: python -m unittest
+      - name: Thu ket noi AccessTrade (khong can key)
+        run: |
+          curl -s -o /dev/null -w "HTTP %{http_code}\n" --max-time 30 \
+            "https://api.accesstrade.vn/v1/offers_informations?status=1&limit=1"
+      - name: Tai ma va tao trang
+        if: env.HAS_KEY == 'true'
+        env:
+          ACCESSTRADE_KEY: ${{ secrets.ACCESSTRADE_KEY }}
+          AFFILIATE_LINKS: ${{ vars.AFFILIATE_LINKS }}
+        run: python cloud.py
+      - name: Dong goi trang
+        if: env.HAS_KEY == 'true' && github.ref_name == github.event.repository.default_branch
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+    outputs:
+      deploy: ${{ env.HAS_KEY == 'true' && github.ref_name == github.event.repository.default_branch }}
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4
